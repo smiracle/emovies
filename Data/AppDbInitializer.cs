@@ -146,7 +146,7 @@ namespace eTickets.Data
                             Name = "Life",
                             Description = "This is the Life movie description",
                             Price = 39.50,
-                            ImageURL = "https://m.media-amazon.com/images/M/MV5BMDg3OWFiY2UtZDM5MS00ODExLTk0ZmEtMmUxMGVlY2FjNTQ2XkEyXkFqcGdeQXVyMTYzMDM0NTU@._V1_.jpg",
+                            ImageURL = "/images/movies/life.png",
                             StartDate = DateTime.Now.AddDays(-10),
                             EndDate = new DateTime(2040,1,1),
                             CinemaId = 3,
@@ -170,7 +170,7 @@ namespace eTickets.Data
                             Name = "Ghost",
                             Description = "This is the Ghost movie description",
                             Price = 39.50,
-                            ImageURL = "https://m.media-amazon.com/images/M/MV5BMjY0YjMyNjQtZTU0OS00MWZjLWEzYjEtNzU2MTY1NDg4YTI0XkEyXkFqcGdeQXVyMTAzMDM4MjM0._V1_.jpg",
+                            ImageURL = "/images/movies/ghost.png",
                             StartDate = DateTime.Now,
                             EndDate = DateTime.Now.AddDays(7),
                             CinemaId = 4,
@@ -194,7 +194,7 @@ namespace eTickets.Data
                             Name = "Scoob",
                             Description = "This is the Scoob movie description",
                             Price = 39.50,
-                            ImageURL = "https://m.media-amazon.com/images/M/MV5BMDM4N2EzMjQtZTNkOS00YjlkLWI1ZGEtMTBhYzg5YWNkMmJjXkEyXkFqcGdeQXVyMTA4NjE0NjEy._V1_.jpg",
+                            ImageURL = "/images/movies/scoob.png",
                             StartDate = DateTime.Now.AddDays(-10),
                             EndDate = new DateTime(2040,1,1),
                             CinemaId = 1,
@@ -216,6 +216,33 @@ namespace eTickets.Data
                     });
                     context.SaveChanges();
                 }
+                // Repair known-broken external poster URLs on existing databases
+                var posterFixes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Life"] = "/images/movies/life.png",
+                    ["Ghost"] = "/images/movies/ghost.png",
+                    ["Scoob"] = "/images/movies/scoob.png",
+                };
+
+                var posterNames = posterFixes.Keys.ToList();
+                var moviesToFix = context.Movies
+                    .Where(m => posterNames.Contains(m.Name))
+                    .ToList();
+
+                foreach (var movie in moviesToFix)
+                {
+                    var fixedUrl = posterFixes[movie.Name];
+                    if (!string.Equals(movie.ImageURL, fixedUrl, StringComparison.Ordinal))
+                    {
+                        movie.ImageURL = fixedUrl;
+                    }
+                }
+
+                if (context.ChangeTracker.HasChanges())
+                {
+                    context.SaveChanges();
+                }
+
                 //Actors & Movies
                 if (!context.Actors_Movies.Any())
                 {
