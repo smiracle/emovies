@@ -73,8 +73,6 @@ There are both Admin and User account credentials, here's the user info if you'd
 | --- | --- | --- |
 | User | `user@etickets.com` | `Azure5Ever!` |
 
-Change these before sharing a public demo.
-
 ## Project layout
 
 - `Controllers/` — MVC endpoints (Movies, Orders, Account, etc.)
