@@ -68,10 +68,11 @@ Then open `https://localhost:5001` (or the URL shown in the console).
 On startup the app creates the schema if needed and seeds sample movies, actors, cinemas, producers, and demo accounts.
 
 ### Demo accounts (seeded)
-There are both Admin and User account credentials, here's the user info if you'd like to login:
+There are both Admin and User account credentials, here's the credentials if you'd like to login and mess with things:
 | Role | Email | Password |
 | --- | --- | --- |
 | User | `user@etickets.com` | `Azure5Ever!` |
+| Admin | `admin@etickets.com` | `Azure5Ever!` |
 
 ## Project layout
 
