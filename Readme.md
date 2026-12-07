@@ -6,8 +6,11 @@ ASP.NET Core movie-ticket storefront where users can browse films, manage a shop
 ![eMovies home page](docs/emovies-screenshot.png)
 -->
 
-**Live demo:** _add your Azure App Service URL here_  
-Example format: `https://your-app.azurewebsites.net`
+**Live demo:** 
+[Click here to see the live instance](https://emovies-smiracle-cqdeecava4ardtgw.westus3-01.azurewebsites.net/)
+
+<img width="1898" height="912" alt="image" src="https://github.com/user-attachments/assets/c108582a-383a-4d9e-a549-33957b9bcacd" />
+
 
 ## What it does
 
